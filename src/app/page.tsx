@@ -1,7 +1,7 @@
 "use client"
 
-import { useState } from "react"
-import { ArrowRight, Sparkles, Users, Rocket, Heart, Zap, CheckCircle, Mail, User, Phone, MessageSquare } from "lucide-react"
+import { useState, useEffect } from "react"
+import { ArrowRight, Sparkles, Users, Rocket, Heart, Zap, CheckCircle, Mail, User, Phone, MessageSquare, ShoppingCart, TrendingUp, ChevronLeft, ChevronRight } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
@@ -14,6 +14,52 @@ export default function CelestixPage() {
     telefone: "",
     mensagem: ""
   })
+
+  const [currentSlide, setCurrentSlide] = useState(0)
+
+  const carouselImages = [
+    {
+      url: "https://k6hrqrxuu8obbfwn.public.blob.vercel-storage.com/temp/6326eda8-22c9-44b3-84fe-e90e08ec593f.jpg",
+      alt: "Conheça a Celestix Primera"
+    },
+    {
+      url: "https://k6hrqrxuu8obbfwn.public.blob.vercel-storage.com/temp/05648fb5-af93-4bd0-a78b-b8dec64055be.jpg",
+      alt: "Creators"
+    },
+    {
+      url: "https://k6hrqrxuu8obbfwn.public.blob.vercel-storage.com/temp/5b60ddf5-937a-43c2-b3fb-d0971d975309.jpg",
+      alt: "Venda na Celestix"
+    },
+    {
+      url: "https://k6hrqrxuu8obbfwn.public.blob.vercel-storage.com/temp/3030bac5-924e-4cea-b34b-7c6060281347.jpg",
+      alt: "Clube de Assinaturas"
+    },
+    {
+      url: "https://k6hrqrxuu8obbfwn.public.blob.vercel-storage.com/temp/5b27e240-0daf-4978-9eae-230de3ab7001.jpg",
+      alt: "Quem Somos"
+    }
+  ]
+
+  const nextSlide = () => {
+    setCurrentSlide((prev) => (prev + 1) % carouselImages.length)
+  }
+
+  const prevSlide = () => {
+    setCurrentSlide((prev) => (prev - 1 + carouselImages.length) % carouselImages.length)
+  }
+
+  const goToSlide = (index: number) => {
+    setCurrentSlide(index)
+  }
+
+  // Auto-play do carrossel
+  useEffect(() => {
+    const interval = setInterval(() => {
+      nextSlide()
+    }, 5000) // Muda a cada 5 segundos
+
+    return () => clearInterval(interval)
+  }, [currentSlide])
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
@@ -29,10 +75,30 @@ export default function CelestixPage() {
     }))
   }
 
+  const scrollToSection = (id: string) => {
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
+  }
+
   return (
     <div className="min-h-screen bg-black text-white overflow-x-hidden">
+      {/* Header Roxo Celestix com Logo Centralizada */}
+      <header className="fixed top-0 left-0 right-0 z-50 bg-gradient-to-r from-purple-900 via-purple-800 to-purple-900 border-b border-purple-500/30 backdrop-blur-sm">
+        <div className="container mx-auto px-4">
+          <div className="flex items-center justify-center h-20">
+            {/* Logo Centralizada */}
+            <div className="flex-shrink-0">
+              <img 
+                src="https://k6hrqrxuu8obbfwn.public.blob.vercel-storage.com/temp/dd301634-ea73-476c-af4a-cfc8958236a4.png" 
+                alt="Celestix Logo" 
+                className="h-10 w-auto drop-shadow-[0_0_15px_rgba(168,85,247,0.6)]"
+              />
+            </div>
+          </div>
+        </div>
+      </header>
+
       {/* Hero Section com Gradiente Neon */}
-      <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
+      <section className="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
         {/* Background com efeito neon */}
         <div className="absolute inset-0 bg-gradient-to-br from-purple-900/20 via-black to-cyan-900/20"></div>
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(128,0,255,0.1),transparent_50%)]"></div>
@@ -56,7 +122,7 @@ export default function CelestixPage() {
           </h1>
           
           <p className="text-xl md:text-2xl text-gray-300 mb-8 max-w-3xl mx-auto leading-relaxed">
-            Conectando indústrias, marcas, artistas, atletas, influenciadores e criadores de conteúdo em uma plataforma revolucionária
+            Conectando indústrias, marcas, artistas, atletas, influenciadores e Creators em uma plataforma revolucionária
           </p>
 
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
@@ -71,7 +137,7 @@ export default function CelestixPage() {
               size="lg" 
               variant="outline" 
               className="border-2 border-cyan-500 text-cyan-400 hover:bg-cyan-500/10 px-8 py-6 text-lg rounded-full shadow-[0_0_20px_rgba(6,182,212,0.3)] hover:shadow-[0_0_40px_rgba(6,182,212,0.6)] transition-all duration-300"
-              onClick={() => document.getElementById('quem-somos')?.scrollIntoView({ behavior: 'smooth' })}
+              onClick={() => scrollToSection('quem-somos')}
             >
               Saiba Mais
             </Button>
@@ -153,14 +219,77 @@ export default function CelestixPage() {
               Nossos Serviços
             </h3>
             <p className="text-gray-300 text-lg max-w-3xl mx-auto">
-              Oferecemos uma variedade de serviços, incluindo clubes de assinatura e a rede de afiliados Diamantes, tornando a monetização acessível e colaborativa. Nossa curadoria traz os melhores produtos do mercado associados a criadores de conteúdo, alimentando o crescimento da Creators Economy.
+              Oferecemos uma variedade de serviços, incluindo clubes de assinatura e a rede de afiliados Diamantes, tornando a monetização acessível e colaborativa. Nossa curadoria traz os melhores produtos do mercado associados a Creators, alimentando o crescimento da Creators Economy.
             </p>
+          </div>
+
+          {/* CARROSSEL DE IMAGENS */}
+          <div className="relative max-w-5xl mx-auto mt-16 mb-20">
+            {/* Container do carrossel */}
+            <div className="relative overflow-hidden rounded-3xl border-2 border-purple-500/50 shadow-[0_0_60px_rgba(168,85,247,0.4)]">
+              {/* Imagens */}
+              <div className="relative aspect-video bg-black">
+                {carouselImages.map((image, index) => (
+                  <div
+                    key={index}
+                    className={`absolute inset-0 transition-opacity duration-700 ease-in-out ${
+                      index === currentSlide ? 'opacity-100' : 'opacity-0'
+                    }`}
+                  >
+                    <img
+                      src={image.url}
+                      alt={image.alt}
+                      className="w-full h-full object-cover"
+                    />
+                    {/* Overlay gradiente sutil */}
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+                  </div>
+                ))}
+              </div>
+
+              {/* Botões de navegação */}
+              <button
+                onClick={prevSlide}
+                className="absolute left-4 top-1/2 -translate-y-1/2 p-3 rounded-full bg-purple-600/80 hover:bg-purple-600 border border-purple-400/50 backdrop-blur-sm transition-all duration-300 hover:scale-110 shadow-[0_0_20px_rgba(168,85,247,0.6)] group"
+                aria-label="Slide anterior"
+              >
+                <ChevronLeft className="h-6 w-6 text-white group-hover:scale-110 transition-transform" />
+              </button>
+              
+              <button
+                onClick={nextSlide}
+                className="absolute right-4 top-1/2 -translate-y-1/2 p-3 rounded-full bg-cyan-600/80 hover:bg-cyan-600 border border-cyan-400/50 backdrop-blur-sm transition-all duration-300 hover:scale-110 shadow-[0_0_20px_rgba(6,182,212,0.6)] group"
+                aria-label="Próximo slide"
+              >
+                <ChevronRight className="h-6 w-6 text-white group-hover:scale-110 transition-transform" />
+              </button>
+
+              {/* Indicadores (dots) */}
+              <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2">
+                {carouselImages.map((_, index) => (
+                  <button
+                    key={index}
+                    onClick={() => goToSlide(index)}
+                    className={`transition-all duration-300 rounded-full ${
+                      index === currentSlide
+                        ? 'w-8 h-3 bg-gradient-to-r from-purple-500 to-cyan-500 shadow-[0_0_10px_rgba(168,85,247,0.8)]'
+                        : 'w-3 h-3 bg-white/40 hover:bg-white/60'
+                    }`}
+                    aria-label={`Ir para slide ${index + 1}`}
+                  />
+                ))}
+              </div>
+            </div>
+
+            {/* Efeitos de luz ao redor do carrossel */}
+            <div className="absolute -top-20 -left-20 w-40 h-40 bg-purple-600/20 rounded-full blur-[80px] animate-pulse"></div>
+            <div className="absolute -bottom-20 -right-20 w-40 h-40 bg-cyan-600/20 rounded-full blur-[80px] animate-pulse delay-1000"></div>
           </div>
         </div>
       </section>
 
       {/* Departamentos Section */}
-      <section className="relative py-20 px-4">
+      <section id="departamentos" className="relative py-20 px-4">
         <div className="absolute inset-0 bg-gradient-to-b from-black via-cyan-950/10 to-black"></div>
         
         <div className="relative z-10 container mx-auto max-w-6xl">
@@ -172,31 +301,31 @@ export default function CelestixPage() {
           </div>
 
           <div className="grid md:grid-cols-2 gap-8">
-            {/* SaaS */}
-            <div className="group p-8 rounded-3xl bg-gradient-to-br from-purple-900/30 to-black border border-purple-500/30 backdrop-blur-sm hover:border-purple-500/60 transition-all duration-300 hover:scale-105 hover:shadow-[0_0_50px_rgba(168,85,247,0.4)]">
+            {/* Creator Economy - PRIMEIRO */}
+            <div className="group p-8 rounded-3xl bg-gradient-to-br from-orange-900/30 to-black border border-orange-500/30 backdrop-blur-sm hover:border-orange-500/60 transition-all duration-300 hover:scale-105 hover:shadow-[0_0_50px_rgba(249,115,22,0.4)]">
               <div className="flex items-start gap-4">
-                <div className="p-3 rounded-xl bg-purple-600/20 border border-purple-500/50">
-                  <Zap className="h-8 w-8 text-purple-400" />
+                <div className="p-3 rounded-xl bg-orange-600/20 border border-orange-500/50">
+                  <TrendingUp className="h-8 w-8 text-orange-400" />
                 </div>
                 <div>
-                  <h3 className="text-2xl font-bold mb-3 text-purple-300">Celestix SaaS</h3>
+                  <h3 className="text-2xl font-bold mb-3 text-orange-300">Creator Economy</h3>
                   <p className="text-gray-300 leading-relaxed">
-                    A base tecnológica que impulsiona nosso ecossistema.
+                    Potencializamos Creators com ferramentas e oportunidades para monetizar seu trabalho, conectando-os com marcas e produtos alinhados aos seus valores, construindo uma economia colaborativa e sustentável.
                   </p>
                 </div>
               </div>
             </div>
 
-            {/* P&D */}
-            <div className="group p-8 rounded-3xl bg-gradient-to-br from-cyan-900/30 to-black border border-cyan-500/30 backdrop-blur-sm hover:border-cyan-500/60 transition-all duration-300 hover:scale-105 hover:shadow-[0_0_50px_rgba(6,182,212,0.4)]">
+            {/* Venda na Celestix Full - SEGUNDO */}
+            <div className="group p-8 rounded-3xl bg-gradient-to-br from-emerald-900/30 to-black border border-emerald-500/30 backdrop-blur-sm hover:border-emerald-500/60 transition-all duration-300 hover:scale-105 hover:shadow-[0_0_50px_rgba(16,185,129,0.4)]">
               <div className="flex items-start gap-4">
-                <div className="p-3 rounded-xl bg-cyan-600/20 border border-cyan-500/50">
-                  <Rocket className="h-8 w-8 text-cyan-400" />
+                <div className="p-3 rounded-xl bg-emerald-600/20 border border-emerald-500/50">
+                  <ShoppingCart className="h-8 w-8 text-emerald-400" />
                 </div>
                 <div>
-                  <h3 className="text-2xl font-bold mb-3 text-cyan-300">Celestix P&D</h3>
+                  <h3 className="text-2xl font-bold mb-3 text-emerald-300">Venda na Celestix Full</h3>
                   <p className="text-gray-300 leading-relaxed">
-                    Desenvolvemos projetos de marcas desde a concepção até o produto final, cuidando de cada detalhe, desde a criação da marca até a seleção de fornecedores.
+                    O conceito Celestix Full representa a solução completa de vendas para indústrias e marcas, com gestão total da operação integrada com Saas, IA, Checkout.
                   </p>
                 </div>
               </div>
@@ -211,7 +340,7 @@ export default function CelestixPage() {
                 <div>
                   <h3 className="text-2xl font-bold mb-3 text-pink-300">Celestix Incubadora ⭐</h3>
                   <p className="text-gray-300 leading-relaxed">
-                    Nossa estrela, onde identificamos e apoiamos talentos para se tornarem sócios de marcas que compartilham afinidade com os valores da Celestix.
+                    Nossa estrela é o programa da Celestix Incubadora que encontra talentos e ajuda eles a virarem sócios de marcas que combinam com nossos valores. A gente também cria e desenvolve a marca de influenciadores e criadores, transformando talento em negócio de verdade.
                   </p>
                 </div>
               </div>
@@ -361,12 +490,21 @@ export default function CelestixPage() {
       {/* Footer */}
       <footer className="relative py-12 px-4 border-t border-purple-500/20">
         <div className="container mx-auto max-w-6xl text-center">
-          <img 
-            src="https://k6hrqrxuu8obbfwn.public.blob.vercel-storage.com/temp/5aa2fe64-6ff9-404e-a3fe-71560ec78c58.png" 
-            alt="Celestix Icon" 
-            className="h-12 w-12 mx-auto mb-4 drop-shadow-[0_0_15px_rgba(128,0,255,0.6)]"
-          />
-          <p className="text-gray-400 mb-2">© 2024 Celestix Ecossistema. Todos os direitos reservados.</p>
+          <div className="flex flex-col items-center gap-4">
+            {/* Logo em cima */}
+            <img 
+              src="https://k6hrqrxuu8obbfwn.public.blob.vercel-storage.com/temp/dd301634-ea73-476c-af4a-cfc8958236a4.png" 
+              alt="Celestix Logo" 
+              className="h-16 w-auto drop-shadow-[0_0_20px_rgba(168,85,247,0.7)]"
+            />
+            {/* Ícone embaixo */}
+            <img 
+              src="https://k6hrqrxuu8obbfwn.public.blob.vercel-storage.com/temp/5aa2fe64-6ff9-404e-a3fe-71560ec78c58.png" 
+              alt="Celestix Icon" 
+              className="h-12 w-12 drop-shadow-[0_0_15px_rgba(128,0,255,0.6)]"
+            />
+          </div>
+          <p className="text-gray-400 mb-2 mt-6">© 2024 Celestix Ecossistema. Todos os direitos reservados.</p>
           <p className="text-sm text-gray-500">Construindo o futuro da Creators Economy</p>
         </div>
       </footer>
